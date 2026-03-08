@@ -1503,7 +1503,11 @@ bool COMMANDS::execute_internal_command(int cmd, String cmd_params, level_authen
                 espresponse->print("%");
                 espresponse->println("");
                 uint8_t PhyMode;
-                esp_wifi_get_protocol(ESP_IF_WIFI_STA, &PhyMode);
+                //GalileoSky
+                //esp_wifi_get_protocol(ESP_IF_WIFI_STA, &PhyMode);
+                esp_wifi_get_protocol(WIFI_IF_STA, &PhyMode);
+
+
                 espresponse->print("Phy Mode: ");
                 if (PhyMode == (WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N)) espresponse->print("11n");
                 else if (PhyMode == (WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G)) espresponse->print("11g");
@@ -1543,7 +1547,11 @@ bool COMMANDS::execute_internal_command(int cmd, String cmd_params, level_authen
             espresponse->print(")");
             espresponse->println("");
             wifi_config_t conf;
-            esp_wifi_get_config(ESP_IF_WIFI_AP, &conf);
+            
+            //GalileoSky
+            //esp_wifi_get_config(ESP_IF_WIFI_AP, &conf);
+            esp_wifi_get_config(WIFI_IF_AP, &conf);
+
             espresponse->print("SSID: ");
             espresponse->print((const char*) conf.ap.ssid);
             espresponse->println("");

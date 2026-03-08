@@ -133,9 +133,15 @@ void serialCheckTask(void* pvParameters) {
             if (is_realtime_command(data))
                 execute_realtime_command(data, client);
             else {
-                vTaskEnterCritical(&myMutex);
+                //GalileoSky 
+                //vTaskEnterCritical(&myMutex); 
+                portENTER_CRITICAL(&myMutex); 
+
                 client_buffer[client].write(data);
-                vTaskExitCritical(&myMutex);
+
+                //GalileoSky 
+                //vTaskExitCritical(&myMutex);
+                portEXIT_CRITICAL(&myMutex); 
             }
         }  // if something available
         COMMANDS::handle();
@@ -167,14 +173,24 @@ void serial_write(uint8_t data) {
 // Fetches the first byte in the serial read buffer. Called by protocol loop.
 uint8_t serial_read(uint8_t client) {
     uint8_t data;
-    vTaskEnterCritical(&myMutex);
+    //GalileoSky 
+    //vTaskEnterCritical(&myMutex); 
+    portENTER_CRITICAL(&myMutex); 
+
     if (client_buffer[client].available()) {
         data = client_buffer[client].read();
-        vTaskExitCritical(&myMutex);
+
+        //GalileoSky
+        //vTaskExitCritical(&myMutex); 
+        portEXIT_CRITICAL(&myMutex); 
+         
         //Serial.write((char)data);
         return data;
     } else {
-        vTaskExitCritical(&myMutex);
+        //GalileoSky
+        //vTaskExitCritical(&myMutex); 
+        portEXIT_CRITICAL(&myMutex); 
+
         return SERIAL_NO_DATA;
     }
 }
